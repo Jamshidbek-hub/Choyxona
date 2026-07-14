@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagan — Milliy taomlar restorani</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    color: #3a3a3a;
+    line-height: 1.7;
+    background: #fdfaf5;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  a { text-decoration: none; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- header ---- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: #fdfaf5;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1100px; margin: 0 auto; padding: 18px 24px;
+  }
+
+  .logo { font-size: 26px; font-weight: 700; color: #b5651d; }
+
+  nav ul { list-style: none; display: flex; gap: 32px; }
+
+  nav ul a { color: #3a3a3a; font-weight: 600; font-size: 15px; transition: color .2s; }
+  nav ul a:hover { color: #b5651d; }
+
+  /* ---- hero ---- */
+  .hero {
+    background: linear-gradient(rgba(30,20,10,0.55), rgba(30,20,10,0.55)),
+                linear-gradient(135deg, #6b3f22, #a3672f);
+    color: #fff;
+    text-align: center;
+    padding: 130px 24px;
+  }
+
+  .hero h1 { font-size: 52px; margin-bottom: 18px; }
+  .hero p { font-size: 19px; opacity: .92; margin-bottom: 34px; }
+
+  .btn {
+    display: inline-block;
+    background: #b5651d;
+    color: #fff;
+    padding: 14px 34px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: background .2s, transform .2s;
+  }
+  .btn:hover { background: #96501a; transform: translateY(-2px); }
+
+  /* ---- sections ---- */
+  section { padding: 90px 0; }
+
+  .section-title { text-align: center; margin-bottom: 50px; }
+  .section-title h2 { font-size: 36px; color: #2c2c2c; }
+  .section-title span {
+    display: block; color: #b5651d; font-weight: 700;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;
+  }
+
+  /* ---- about ---- */
+  .about {
+    background: #fff;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;
+  }
+  .about-img {
+    height: 320px; border-radius: 12px;
+    background: linear-gradient(135deg, #d9a441, #b5651d);
+  }
+  .about-text p { color: #666; margin-bottom: 16px; }
+
+  /* ---- menu ---- */
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 60px; }
+
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 14px; border-bottom: 1px dashed #d9c9b5;
+  }
+  .menu-item h3 { font-size: 19px; color: #2c2c2c; }
+  .menu-item p { font-size: 14px; color: #888; margin-top: 2px; }
+  .price { color: #b5651d; font-weight: 700; white-space: nowrap; margin-left: 12px; }
+
+  /* ---- gallery ---- */
+  .gallery { background: #fff; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .gtile {
+    height: 200px; border-radius: 10px;
+  }
+  .gtile:nth-child(1) { background: linear-gradient(135deg, #a3672f, #6b3f22); }
+  .gtile:nth-child(2) { background: linear-gradient(135deg, #d9a441, #b5651d); }
+  .gtile:nth-child(3) { background: linear-gradient(135deg, #8a5a2f, #c98a3e); }
+
+  /* ---- testimonial ---- */
+  .testimonial {
+    text-align: center; max-width: 700px; margin: 0 auto; padding: 90px 24px;
+  }
+  .testimonial p {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 24px; color: #2c2c2c; margin-bottom: 18px;
+  }
+  .testimonial span { color: #b5651d; font-weight: 700; font-size: 14px; }
+
+  /* ---- contact ---- */
+  .contact {
+    background: #2c2c2c; color: #fff;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+  }
+  .contact h2 { color: #fff; }
+  .contact-info p { margin-bottom: 14px; color: #ccc; }
+  .contact-info strong { color: #d9a441; display: block; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+  .map-box {
+    height: 260px; border-radius: 10px;
+    background: linear-gradient(135deg, #3a3a3a, #555);
+    display: flex; align-items: center; justify-content: center;
+    color: #999; font-size: 14px;
+  }
+
+  footer {
+    background: #1e1e1e; color: #999; text-align: center; padding: 24px; font-size: 14px;
+  }
+
+  @media (max-width: 800px) {
+    nav ul { display: none; }
+    .hero h1 { font-size: 36px; }
+    .about, .contact { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Choyhona</div>
+    <ul>
+      <li><a href="#about">Biz haqimizda</a></li>
+      <li><a href="#menu">Taomnoma</a></li>
+      <li><a href="#gallery">Galereya</a></li>
+      <li><a href="#contact">Aloqa</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>choyhona</h1>
+  <p>Milliy taomlar.</p>
+  <a href="#contact" class="btn">Stol band qilish</a>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;">
+    <div class="about-img"></div>
+    <div class="about-text">
+      <span style="color:#b5651d;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;">Bizning choyhona haqida</span>
+      <h2 style="font-size:32px;margin:10px 0 18px;">Choyhonamiz mamul keladi.</h2>
+      <p>Choyhona milliy taomlarni an'anaviy usulda, tabiiy o'tin va tandirda tayyorlaydi. Har bir taom oilaviy retseptlar asosida, mehr bilan pishiriladi.</p>
+      <p>Bizning maqsadimiz — har bir mehmonga uy sharoitidagi issiqlikni his qildirish.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-title">
+      <span>Taomnoma</span>
+      <h2>Sevimli taomlarimiz</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div><h3>Osh</h3><p>Qo'y go'shti, sabzi, guruch</p></div>
+        <div class="price">35 000 so'm</div>
+      </div>
+      <div class="menu-item">
+        <div><h3>Manti</h3><p>Bug'da pishirilgan, go'shtli</p></div>
+        <div class="price">30 000 so'm</div>
+      </div>
+      <div class="menu-item">
+        <div><h3>Shashlik</h3><p>Ko'mirda qovurilgan</p></div>
+        <div class="price">45 000 so'm</div>
+      </div>
+      <div class="menu-item">
+        <div><h3>Lag'mon</h3><p>Qo'lda tortilgan xamir</p></div>
+        <div class="price">28 000 so'm</div>
+      </div>
+      <div class="menu-item">
+        <div><h3>Norin</h3><p>Yupqa xamir, qazi</p></div>
+        <div class="price">32 000 so'm</div>
+      </div>
+      <div class="menu-item">
+        <div><h3>Choy</h3><p>Ko'k yoki qora choy</p></div>
+        <div class="price">8 000 so'm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-title">
+      <span>Muhit</span>
+      <h2>Choyhonamiz</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gtile"></div>
+      <div class="gtile"></div>
+      <div class="gtile"></div>
+    </div>
+  </div>
+</section>
+
+<div class="testimonial">
+  <p>"Osh xuddi buvimniki kabi mehr bilan pishirilgani sezilib turadi."</p>
+
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:50px;">
+    <div class="contact-info">
+        <div class="section-title" style="text-align:left;margin-bottom:24px;">
+        <span>Aloqa</span>
+        <h2>Biz bilan bog'laning</h2>
+      </div>
+      <p><strong>Manzil</strong>gulbog' mahalla, Angren</p>
+      <p><strong>Telefon</strong>+998 90 123 45 67</p>
+      <p><strong>Ish vaqti</strong>Har kuni 10:00 - 22:00</p>
+    </div>
+    
+  </div>
+</section>
+
+<footer>
+  &copy; CHoyxona maqul bo'ldi degan umiddamiz.
+</footer>
+
+</body>
+</html>
